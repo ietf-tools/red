@@ -42,10 +42,14 @@ export const SURVEY_PATH = '/survey/'
 export const SUBJECTS_QUERY_PARAM = 'q'
 
 export const RFC_INDEX_PATH = '/rfc-index/'
+export const BCP_INDEX_PATH = '/bcp-index/'
+export const STD_INDEX_PATH = '/std-index/'
 export const MY_ACCOUNT_HOME_PATH = '/my/'
 
 export const API_HOMEPAGE_LATEST_PATH = `/api/v1/homepage-latest.json`
 export const API_RFC_MINI_INDEX_PATH = `/api/v1/rfc-mini-index.json`
+export const API_BCP_INDEX_PATH = `/api/v1/bcp-index.json`
+export const API_STD_INDEX_PATH = `/api/v1/std-index.json`
 
 /** Reef's published subject vocabulary — see ~/utilities/reef-precomputed. */
 export const API_REEF_SUBJECTS_INDEX_PATH = `/api/v1/subjects.json`
