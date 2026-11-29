@@ -108,11 +108,13 @@ const ORIGIN_PATHS = [
   '/after-login', // after login redirect
   '/authors',
   '/images',
+  '/bcp-index',
   '/never-issued',
   '/rfc-index',
   '/search',
   '/series',
   '/set',
+  '/std-index',
   '/status-changes',
   '/subjects',
   '/survey',

@@ -25,12 +25,10 @@
     </div>
 
     <table
-      class="table-fixed w-full divide-y divide-gray-700 dark:divide-neutral-600 shadow border-1 border-separate border-gray-400 dark:border-gray-500 ml-2 mr-2">
+      class="w-full divide-y divide-gray-700 dark:divide-neutral-600 shadow border-1 border-separate border-gray-400 dark:border-gray-500">
       <thead>
         <tr>
-          <TableCellHeader background="solid" class="w-[8em] text-nowrap">
-            {{ type.toUpperCase() }} Number
-          </TableCellHeader>
+          <TableCellHeader background="solid" class="w-[8em] text-nowrap"> {{ type.toUpperCase() }}# </TableCellHeader>
           <TableCellHeader background="solid"> RFCs </TableCellHeader>
         </tr>
       </thead>
@@ -46,10 +44,10 @@
             </Anchor>
           </TableCell>
           <TableCell class="border-b border-gray-400 dark:border-neutral-600">
-            <ul v-if="subseries.contents.length > 0" class="space-y-1">
-              <li v-for="rfc in subseries.contents" :key="rfc.number">
+            <ul v-if="subseries.contents.length > 0" class="space-y-2">
+              <li v-for="rfc in subseries.contents" :key="rfc.number" class="leading-[1.5]">
                 <Anchor :href="infoSeriesPathBuilder(`rfc${rfc.number}`)" :class="ANCHOR_COLOR_TAILWIND_STYLE">
-                  <SubseriesTitle :series="parseSeriesId(`rfc${rfc.number}`)" />
+                  <SubseriesTitle :series="parseSeriesId(`rfc${rfc.number}`)" has-trailing-colon />
                 </Anchor>
                 {{ rfc.title }}
               </li>
@@ -69,7 +67,7 @@ import { useRfcEditorHead } from '~/utilities/head'
 import { parseSeriesId } from '~/utilities/rfc'
 import { formatTitleAsVNode } from '~/utilities/rfc-title'
 import { SubseriesIndexSchema } from '~/utilities/rfc-validators'
-import { COMMA, FULLSTOP, SPACE } from '~/utilities/strings'
+import { COLON, COMMA, FULLSTOP, SPACE } from '~/utilities/strings'
 import { ANCHOR_COLOR_TAILWIND_STYLE } from '~/utilities/theme'
 import { API_BCP_INDEX_PATH, API_STD_INDEX_PATH, infoSeriesPathBuilder, useApiV1UrlOrigin } from '~/utilities/url'
 

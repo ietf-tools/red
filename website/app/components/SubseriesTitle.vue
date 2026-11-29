@@ -8,14 +8,15 @@ import { formatTitleAsVNode } from '~/utilities/rfc-title'
 
 type Props = {
   series?: SeriesId
+  hasTrailingColon?: boolean
 }
 
-const props = defineProps<Props>()
+const props = withDefaults(defineProps<Props>(), { hasTrailingColon: false })
 
 const formattedTitle = computed(() => {
   if (!props.series) {
     return undefined
   }
-  return formatTitleAsVNode(`${props.series.type}${props.series.number}`, false)
+  return formatTitleAsVNode(`${props.series.type}${props.series.number}`, props.hasTrailingColon)
 })
 </script>
