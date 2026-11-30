@@ -1288,7 +1288,6 @@ hr.addr {
 
 @media screen and (min-width: 1024px) {
   body {
-    max-width: 724px;
     margin: 42px auto;
     padding-left: 1.5em;
     padding-right: 29em;

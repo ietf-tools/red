@@ -249,3 +249,25 @@ describe('AdvancedUISettings text size and spacing', () => {
     expect(store.textScale).toBe(1.2)
   })
 })
+
+describe('AdvancedUISettings line length', () => {
+  beforeEach(() => {
+    useUiSettingsStore().setDisableMaxLineLength(false)
+    window.localStorage.clear()
+  })
+
+  test('is absent while the flag is off', async () => {
+    const wrapper = await renderSettings()
+    expect(wrapper.text()).not.toContain('Line length')
+  })
+
+  test('ticking it writes to the store when the flag is on', async () => {
+    const wrapper = await renderSettings({ hasDisableMaxLineLength: true })
+    const store = useUiSettingsStore()
+    expect(store.disableMaxLineLength).toBe(false)
+    const checkbox = wrapper.findAll('[role="checkbox"]').find((box) => box.text().includes('limit line length'))
+    expect(checkbox).toBeDefined()
+    await checkbox?.trigger('click')
+    expect(store.disableMaxLineLength).toBe(true)
+  })
+})

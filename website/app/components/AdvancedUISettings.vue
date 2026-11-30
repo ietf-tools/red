@@ -73,6 +73,45 @@
     </div>
 
     <div
+      v-if="featureFlags.hasDisableMaxLineLength"
+      role="group"
+      :aria-labelledby="maxLineLengthLabelDomId"
+      class="border-1 border-gray-200 p-2 rounded">
+      <Heading :id="maxLineLengthLabelDomId" level="3" style-level="5" class="mt-0 mb-2">
+        Line length
+        <button
+          type="button"
+          class="cursor-pointer rounded-md border-1 border-gray-300 bg-white px-3 py-1 text-sm font-medium text-gray-900 shadow-xs transition-colors hover:bg-gray-100 hover:border-gray-400 active:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800 dark:hover:border-gray-500 dark:active:bg-gray-700"
+          @click="isMaxLineLengthDisabled = false">
+          Reset line length
+        </button>
+      </Heading>
+      <CheckboxRoot
+        v-model="isMaxLineLengthDisabled"
+        :aria-describedby="maxLineLengthDescriptionDomId"
+        class="flex items-start gap-2 cursor-pointer w-full text-left">
+        <span
+          class="inline-flex shrink-0 items-center justify-center w-[20px] h-[20px] mt-0.5 border-1 rounded border-current/60">
+          <CheckboxIndicator>
+            <GraphicsCheckmark class="block w-[14px] h-[14px]" />
+          </CheckboxIndicator>
+        </span>
+        <span>Don't limit words per line</span>
+      </CheckboxRoot>
+      <div :id="maxLineLengthDescriptionDomId" class="pl-7 pt-1 text-sm text-gray-800 dark:text-gray-200">
+        <p>
+          When <b>unchecked</b> (default) text in RFCs is generally limited to 80 letters per line, for
+          readability/accessibility reasons.
+        </p>
+        <p class="mt-1">
+          When <b>checked</b> text in RFCs fills the space available instead. On a wide screen the lines can become very
+          long.
+        </p>
+        <p class="mt-1">This applies to RFC HTML documents only (not older preformatted RFCs).</p>
+      </div>
+    </div>
+
+    <div
       v-if="featureFlags.hasWordBreakMode"
       role="group"
       :aria-labelledby="wordBreakLabelDomId"
@@ -254,6 +293,7 @@ const {
   wordSpacingStep,
   paragraphSpacingStep,
   wordBreakMode,
+  disableMaxLineLength,
   readAloudPreformatted,
   readingRate,
   readingVoiceUri
@@ -267,6 +307,7 @@ const {
   setParagraphSpacingStep,
   resetTextSpacing,
   setWordBreakMode,
+  setDisableMaxLineLength,
   setReadAloudPreformatted,
   setReadingRate,
   setReadingVoiceUri
@@ -281,6 +322,8 @@ const textSpacingLabelDomId = useId()
 const textSpacingDescriptionDomId = useId()
 const linkPreviewLabelDomId = useId()
 const linkPreviewDescriptionDomId = useId()
+const maxLineLengthLabelDomId = useId()
+const maxLineLengthDescriptionDomId = useId()
 const wordBreakLabelDomId = useId()
 const wordBreakDescriptionDomId = useId()
 const wordBreakOptionsDomId = useId()
@@ -339,6 +382,11 @@ const wordBreakModeValue = computed<string>({
       setWordBreakMode(parsed.data)
     }
   }
+})
+
+const isMaxLineLengthDisabled = computed<boolean>({
+  get: () => disableMaxLineLength.value,
+  set: (isDisabled) => setDisableMaxLineLength(isDisabled)
 })
 
 const isRFCLinkPreviewDisabled = computed<boolean>({

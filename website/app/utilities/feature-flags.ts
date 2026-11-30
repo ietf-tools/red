@@ -9,6 +9,7 @@ export const FeatureFlagsSchema = z.object({
   isAbnfDiagramsActive: z.boolean().optional(),
   searchObsoletedDefaults: z.boolean().optional(),
   hasWordBreakMode: z.boolean().optional(),
+  hasDisableMaxLineLength: z.boolean().optional(),
   isPublicationStreamActive: z.boolean().optional()
 })
 
@@ -30,6 +31,12 @@ export type FeatureFlagUIRow = {
 }
 
 const featureFlagsUI: Record<keyof FeatureFlags, FeatureFlagUIRow> = {
+  hasDisableMaxLineLength: {
+    title: 'Disable maximum line length preference',
+    description:
+      'Adds a UI setting to let the text of RFC documents fill the full width available, instead of being limited to a readable line length.',
+    storageType: 'boolean'
+  },
   hasWordBreakMode: {
     title: 'Word breaking preference',
     description:
@@ -60,6 +67,7 @@ const featureFlagsUI: Record<keyof FeatureFlags, FeatureFlagUIRow> = {
 
 export const DEFAULT_FEATURE_FLAGS: Required<FeatureFlags> = {
   hasWordBreakMode: false,
+  hasDisableMaxLineLength: false,
   isDidYouMeanActive: false,
   isAbnfDiagramsActive: false,
   searchObsoletedDefaults: false,

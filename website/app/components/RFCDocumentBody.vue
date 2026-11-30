@@ -84,6 +84,13 @@
         props.rfcBucketHtmlDocument.documentHtmlType === 'xml2rfc' && featureFlags.hasWordBreakMode
           ? wordBreakModeClass(uiSettingsStore.wordBreakMode)
           : undefined,
+        // The prose column's width limit is this variable, which the wide-block margins also read, so they
+        // follow it. A length rather than `none` or `auto`, because those would invalidate that calc().
+        props.rfcBucketHtmlDocument.documentHtmlType === 'xml2rfc' &&
+        featureFlags.hasDisableMaxLineLength &&
+        uiSettingsStore.disableMaxLineLength
+          ? '[--max-text-block-width:100000px]'
+          : undefined,
         textScaleClassList
       ]"
       v-bind="textSpacingAttrs"

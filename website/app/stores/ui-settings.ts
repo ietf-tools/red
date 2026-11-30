@@ -61,6 +61,7 @@ const UiSettingsSchema = z
     subjectDensity: SubjectDensitySchema,
     subjectDocumentDensity: SubjectDocumentDensitySchema,
     wordBreakMode: WordBreakModeSchema.optional(),
+    disableMaxLineLength: z.boolean().optional(),
     readAloudPreformatted: z.boolean().optional(),
     readingRate: ReadingRateSchema.optional(),
     readingVoiceUri: z.string().optional(),
@@ -101,6 +102,7 @@ export const useUiSettingsStore = defineStore('uiSettings', () => {
   const subjectDensityRef = ref<SubjectDensity>(DEFAULT_SUBJECT_DENSITY)
   const subjectDocumentDensityRef = ref<Density>(DEFAULT_SUBJECT_DOCUMENT_DENSITY)
   const wordBreakModeRef = ref<WordBreakMode>(DEFAULT_WORD_BREAK_MODE)
+  const disableMaxLineLengthRef = ref<boolean>(false)
   const readAloudPreformattedRef = ref<boolean>(false)
   const readingRateRef = ref<number>(DEFAULT_READING_RATE)
   // Empty means the browser's default voice for the document's language.
@@ -127,6 +129,7 @@ export const useUiSettingsStore = defineStore('uiSettings', () => {
       subjectDensity: subjectDensityRef.value,
       subjectDocumentDensity: subjectDocumentDensityRef.value,
       wordBreakMode: wordBreakModeRef.value,
+      disableMaxLineLength: disableMaxLineLengthRef.value,
       readAloudPreformatted: readAloudPreformattedRef.value,
       readingRate: readingRateRef.value,
       readingVoiceUri: readingVoiceUriRef.value,
@@ -169,6 +172,7 @@ export const useUiSettingsStore = defineStore('uiSettings', () => {
       subjectDensityRef.value = data.subjectDensity ?? subjectDensityRef.value
       subjectDocumentDensityRef.value = data.subjectDocumentDensity ?? subjectDocumentDensityRef.value
       wordBreakModeRef.value = data.wordBreakMode ?? wordBreakModeRef.value
+      disableMaxLineLengthRef.value = data.disableMaxLineLength ?? disableMaxLineLengthRef.value
       readAloudPreformattedRef.value = data.readAloudPreformatted ?? readAloudPreformattedRef.value
       readingRateRef.value = data.readingRate ?? readingRateRef.value
       readingVoiceUriRef.value = data.readingVoiceUri ?? readingVoiceUriRef.value
@@ -247,6 +251,11 @@ export const useUiSettingsStore = defineStore('uiSettings', () => {
     saveSettings()
   }
 
+  const setDisableMaxLineLength = (isDisabled: boolean) => {
+    disableMaxLineLengthRef.value = isDisabled
+    saveSettings()
+  }
+
   const setReadAloudPreformatted = (readAloudPreformatted: boolean) => {
     readAloudPreformattedRef.value = readAloudPreformatted
     saveSettings()
@@ -313,6 +322,8 @@ export const useUiSettingsStore = defineStore('uiSettings', () => {
     setSubjectDocumentDensity,
     wordBreakMode: wordBreakModeRef,
     setWordBreakMode,
+    disableMaxLineLength: disableMaxLineLengthRef,
+    setDisableMaxLineLength,
     readAloudPreformatted: readAloudPreformattedRef,
     setReadAloudPreformatted,
     readingRate: readingRateRef,
