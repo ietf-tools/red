@@ -265,7 +265,9 @@ describe('AdvancedUISettings line length', () => {
     const wrapper = await renderSettings({ hasDisableMaxLineLength: true })
     const store = useUiSettingsStore()
     expect(store.disableMaxLineLength).toBe(false)
-    const checkbox = wrapper.findAll('[role="checkbox"]').find((box) => box.text().includes('limit line length'))
+    const checkbox = wrapper
+      .findAll('[role="checkbox"]')
+      .find((box) => box.text().includes("Don't limit words per line"))
     expect(checkbox).toBeDefined()
     await checkbox?.trigger('click')
     expect(store.disableMaxLineLength).toBe(true)
