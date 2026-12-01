@@ -74,6 +74,7 @@
     "survey-vue3-ui": "3.2.8",
     "tailwindcss": "4.3.5",
     "vue": "3.5.46",
+    "vue-router": "5.4.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
@@ -102,6 +103,7 @@
   "overrides": {
     "openapi-typescript": {
       "typescript": "6.0.3"
-    }
+    },
+    "vue-router": "$vue-router"
   }
 }

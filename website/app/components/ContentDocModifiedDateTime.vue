@@ -1,7 +1,6 @@
 <template>
   <p class="mt-8 pl-2 italic font-semibold">
-    Last updated <time :datetime="isoTimeStamp">{{ relativeDate }}, on {{ fullDate }}</time
-    >.
+    Last updated <time :datetime="isoTimeStamp">{{ relativeDate }}, on {{ fullDate }}</time>.
   </p>
 </template>
 

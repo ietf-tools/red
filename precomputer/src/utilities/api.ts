@@ -539,12 +539,10 @@ type RfcCommonSubseriesItem = NonNullable<RfcCommon['subseries']>[number]
 const parseSubseries = (subseries: Rfc['subseries'] | RfcMetadata['subseries']): RfcCommon['subseries'] => {
   if (!subseries) return undefined
 
-  return subseries.map(
-    (subseriesItem): RfcCommonSubseriesItem => ({
-      type: parseSubseriesItemType(subseriesItem.type),
-      number: parseSubseriesItemName(subseriesItem.name)
-    })
-  )
+  return subseries.map((subseriesItem): RfcCommonSubseriesItem => ({
+    type: parseSubseriesItemType(subseriesItem.type),
+    number: parseSubseriesItemName(subseriesItem.name)
+  }))
 }
 
 export const parseSubseriesItemName = (name: RfcSubseriesItem['name']): RfcCommonSubseriesItem['number'] => {

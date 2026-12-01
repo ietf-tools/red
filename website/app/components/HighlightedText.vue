@@ -5,8 +5,7 @@
      exactly this; it is styled in assets/css/tailwind.css, including for forced colours, where a
      background alone would be stripped and the highlight would silently vanish. -->
   <template v-for="(segment, index) in segments" :key="index"
-    ><mark v-if="segment.isMatch">{{ segment.text }}</mark
-    ><template v-else>{{ segment.text }}</template></template
+    ><mark v-if="segment.isMatch">{{ segment.text }}</mark><template v-else>{{ segment.text }}</template></template
   >
 </template>
 
