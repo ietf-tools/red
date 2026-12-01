@@ -7,7 +7,7 @@ exports[`feeds (rss, atom) 1`] = `
     <title>Recent RFCs</title>
     <updated>2030-02-01T00:00:00.000Z</updated>
     <generator>https://www.npmjs.com/package/feed</generator>
-    <link rel="alternate" href="https://www.rfc-editor.org"/>
+    <link rel="alternate" href="https://www.rfc-editor.org/"/>
     <subtitle>Recently published RFCs</subtitle>
     <entry>
         <title type="html"><![CDATA[RFC 10029: DNS Multiple QTYPEs]]></title>
@@ -122,7 +122,7 @@ exports[`feeds (rss, atom) 2`] = `
 <rss version="2.0">
     <channel>
         <title>Recent RFCs</title>
-        <link>https://www.rfc-editor.org</link>
+        <link>https://www.rfc-editor.org/</link>
         <description>Recently published RFCs</description>
         <lastBuildDate>Fri, 01 Feb 2030 00:00:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
