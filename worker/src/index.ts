@@ -160,7 +160,14 @@ router
   })
   .get('/authors/:extra+', (req: IRequest) => {
     if (!excludeAuthorRedirects.some((p) => req.normalizedPath.startsWith(p))) {
-      return Response.redirect(`https://auth48-transition.rfc-editor.org/authors/${req.params.extra}`, 302)
+      // noindex keeps the redirecting address itself out of search results.
+      return new Response(null, {
+        status: 302,
+        headers: {
+          Location: `https://auth48-transition.rfc-editor.org/authors/${req.params.extra}`,
+          'X-Robots-Tag': 'noindex'
+        }
+      })
     }
   })
   .get('/cluster_info.php', (req: IRequest) => {
