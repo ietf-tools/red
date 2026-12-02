@@ -3,6 +3,7 @@ import { DateTime } from 'luxon'
 import { saveToS3, subseriesInfoPathBuilder, subseriesIndexJsonPathBuilder } from '../utilities/s3.ts'
 import { SubseriesCommonSchema, SubseriesIndexSchema } from '../../../website/app/utilities/rfc-validators.ts'
 import type { SubseriesCommon, SubseriesIndex } from '../../../website/app/utilities/rfc-validators.ts'
+import { fixSubseriesFromIndexTxt } from '../utilities/subseries-index-txt.ts'
 import { validateDocument } from '../utilities/validate-zod.ts'
 import { type AsyncTaskItem } from '../utilities/task.ts'
 
@@ -61,9 +62,10 @@ export const renderAllSubseries = async (allSubseries: Readonly<SubseriesCommon[
 const SUBSERIES_TYPES = ['bcp', 'fyi', 'std'] as const satisfies SubseriesCommon['type'][]
 
 export const uploadSubseriesIndexJsons = async (allSubseries: Readonly<SubseriesCommon[]>): AsyncTaskItem => {
+  const fixedSubseries = await fixSubseriesFromIndexTxt(allSubseries)
   const paths = await Promise.all(
     SUBSERIES_TYPES.map(async (type) => {
-      const subseriesIndex = await renderSubseriesIndexJson(type, allSubseries)
+      const subseriesIndex = await renderSubseriesIndexJson(type, fixedSubseries)
       const s3Path = subseriesIndexJsonPathBuilder(type)
       await saveToS3(s3Path, JSON.stringify(subseriesIndex))
       console.log(`[${s3Path}]`, 'Uploaded', s3Path)

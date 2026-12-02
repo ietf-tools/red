@@ -52,7 +52,7 @@
                 {{ rfc.title }}
               </li>
             </ul>
-            <i v-else>(no RFCs)</i>
+            <i v-else-if="subseries.isEmpty ?? true">(no RFCs)</i>
           </TableCell>
         </tr>
       </tbody>

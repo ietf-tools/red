@@ -325,6 +325,9 @@ export const subseriesInfoPathBuilder = (
 export const subseriesIndexJsonPathBuilder = (subseriesType: SubseriesCommon['type']) =>
   `other/${subseriesType}-index.json` as const
 
+export const subseriesIndexTxtPathBuilder = (subseriesType: SubseriesCommon['type']) =>
+  `other/${subseriesType}-index.txt` as const
+
 export const ROBOTS_TXT_PATH = 'other/robots.txt' as const
 
 export const HOMEPAGE_LATEST_PATH = `other/homepage-latest.json` as const

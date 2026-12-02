@@ -321,7 +321,14 @@ export const RfcMiniIndexSchema = z.object({
 export const SubseriesCommonSchema = z.object({
   type: RfcCommonSubseriesTypeSchema,
   number: z.number(),
-  contents: RfcCommonSchema.array()
+  contents: RfcCommonSchema.array(),
+  /**
+   * Whether the subseries is presented as having no RFCs. Set only where the datatracker's
+   * index txt is the source: it marks a retired number and an empty STD that way but lists an
+   * empty BCP with a blank member list, so `contents` being empty can't decide this alone.
+   * Absent means it wasn't set, and `contents` is all there is to go on.
+   */
+  isEmpty: z.boolean().optional()
 })
 
 export type SubseriesCommon = z.infer<typeof SubseriesCommonSchema>
