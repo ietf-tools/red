@@ -141,11 +141,11 @@ export const useMenuData = (mode: Mode) => {
             href: markdownPathBuilder('/series/rfc-errata/')
           },
           {
-            label: 'Browse all Best Current Practices',
+            label: 'Browse all BCPs (Best Current Practices)',
             href: '/bcp-index/' satisfies ValidHrefs
           },
           {
-            label: 'Browse all Internet Standards',
+            label: 'Browse all STDs (Internet Standards)',
             href: '/std-index/' satisfies ValidHrefs
           },
           {
