@@ -141,6 +141,14 @@ export const useMenuData = (mode: Mode) => {
             href: markdownPathBuilder('/series/rfc-errata/')
           },
           {
+            label: 'Browse all Best Current Practices',
+            href: '/bcp-index/' satisfies ValidHrefs
+          },
+          {
+            label: 'Browse all Internet Standards',
+            href: '/std-index/' satisfies ValidHrefs
+          },
+          {
             label: 'FAQ',
             href: markdownPathBuilder('/series/rfc-faq/')
           }

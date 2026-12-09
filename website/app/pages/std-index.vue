@@ -2,7 +2,7 @@
   <div class="min-h-screen">
     <NuxtLayout name="default">
       <div class="container mx-auto">
-        <Heading level="1" style-level="2" class="text-left mt-10 mb-4 pl-5"> STD Index </Heading>
+        <Heading level="1" style-level="2" class="text-left mt-10 mb-4 pl-5">Internet Standard (STD) Index </Heading>
         <SubseriesIndexTable type="std" :canonicalPath="canonicalPath" />
       </div>
     </NuxtLayout>
@@ -17,7 +17,7 @@ const route = useRoute()
 const canonicalPath = STD_INDEX_PATH
 
 if (
-  // only compare route.path not route.fullPath as that will clobber ?search#id params
+  // only compare route.path not route.fullPath as that will clobber ?#id internal links
   route.path !== canonicalPath
 ) {
   await navigateTo({
