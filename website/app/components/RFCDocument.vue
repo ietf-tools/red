@@ -1,6 +1,8 @@
 <template>
   <Breadcrumbs :breadcrumb-items="breadcrumbItems" class="flex-1 container mx-auto pl-2 md:pl-5" />
-  <BodyLayoutRFCDocument :is-sidebar-collapsed="uiSettings.isRfcSidebarEffectivelyCollapsed">
+  <BodyLayoutRFCDocument
+    :is-sidebar-collapsed="uiSettings.isRfcSidebarEffectivelyCollapsed"
+    :is-full-width="isMaxLineLengthDisabled">
     <template #sidebar>
       <RFCDocumentSidebar
         v-if="rfcBucketHtmlDocument"
@@ -23,6 +25,7 @@
       v-if="rfcBucketHtmlDocument"
       v-model:is-modal-open="isModalOpen"
       :rfc-bucket-html-document="rfcBucketHtmlDocument"
+      :is-max-line-length-disabled="isMaxLineLengthDisabled"
       :breadcrumb-items="breadcrumbItems"
       :goto-errata="gotoErrata"
       :change-tab="changeTab"
@@ -45,6 +48,7 @@ import { rfcCommonToGoogleScholar, useRfcEditorHead } from '~/utilities/head'
 import type { SeriesId } from '~/utilities/rfc'
 import type { BreadcrumbItem } from '~/components/BreadcrumbsTypes'
 import { useReadingModeError } from '~/utilities/reading-mode/use-reading-mode'
+import { useFeatureFlags } from '~/utilities/feature-flags'
 import { useUiSettingsStore } from '~/stores/ui-settings'
 import { useRevealTocLink } from '~/utilities/toc-link-back'
 
@@ -57,6 +61,15 @@ const props = defineProps<Props>()
 const route = useRoute()
 
 const uiSettings = useUiSettingsStore()
+
+const featureFlags = useFeatureFlags()
+
+const isMaxLineLengthDisabled = computed(
+  () =>
+    rfcBucketHtmlDocument.value?.documentHtmlType === 'xml2rfc' &&
+    featureFlags.value.hasDisableMaxLineLength === true &&
+    uiSettings.disableMaxLineLength
+)
 
 const readingError = useReadingModeError()
 

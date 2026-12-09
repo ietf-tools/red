@@ -1,6 +1,6 @@
 <template>
   <div
-    class="rfc-container mx-auto flex body-layout-document lg:gap-5"
+    :class="[props.isFullWidth ? 'w-full px-2' : 'rfc-container', 'mx-auto flex body-layout-document lg:gap-5']"
     :style="props.isSidebarCollapsed ? { '--sidebar-width': COLLAPSED_SIDEBAR_WIDTH } : undefined">
     <div class="flex-1 min-w-0">
       <slot />
@@ -15,6 +15,7 @@
 type Props = {
   sidebarClass?: string
   isSidebarCollapsed?: boolean
+  isFullWidth?: boolean
 }
 
 const props = defineProps<Props>()
