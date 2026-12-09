@@ -13,7 +13,9 @@
             'gap-1',
             COVER_LINK_STYLE_CLASS
           ]">
-          <GraphicsCheckmark v-if="isInASet" :class="['w-[24px] h-[24px] sm:mr-1', COVER_LINK_INNER_STYLE_CLASS]" />
+          <GraphicsSubtractCircle
+            v-if="isInASet"
+            :class="['w-[24px] h-[24px] sm:mr-1', COVER_LINK_INNER_STYLE_CLASS]" />
           <GraphicsAddCircle v-else :class="['w-[24px] h-[24px] sm:mr-1', COVER_LINK_INNER_STYLE_CLASS]" />
           <span :class="[COVER_LINK_INNER_STYLE_CLASS, { 'sr-only': props.iconOnly }]">
             {{ isInASet ? `Remove from Set` : 'Add to Set' }}
