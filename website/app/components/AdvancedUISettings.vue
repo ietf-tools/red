@@ -72,11 +72,7 @@
         @reset="setParagraphSpacingStep(DEFAULT_PARAGRAPH_SPACING_STEP)" />
     </div>
 
-    <div
-      v-if="featureFlags.hasDisableMaxLineLength"
-      role="group"
-      :aria-labelledby="maxLineLengthLabelDomId"
-      class="border-1 border-gray-200 p-2 rounded">
+    <div role="group" :aria-labelledby="maxLineLengthLabelDomId" class="border-1 border-gray-200 p-2 rounded">
       <Heading :id="maxLineLengthLabelDomId" level="3" style-level="5" class="mt-0 mb-2">
         Line length
         <button

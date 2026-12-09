@@ -143,8 +143,10 @@ describe('AdvancedUISettings reading mode', () => {
       supportReadingMode([{ name: 'Test English', lang: 'en-GB', voiceURI: 'test-en' }])
       const wrapper = await renderSettings()
       const store = useUiSettingsStore()
-      // reading mode comes before the link preview checkbox on the panel
-      await wrapper.findAll('[role="checkbox"]').at(0)?.trigger('click')
+      const checkbox = wrapper
+        .findAll('[role="checkbox"]')
+        .find((box) => box.text().includes('Read ASCII art and ABNF aloud'))
+      await checkbox?.trigger('click')
       expect(store.readAloudPreformatted).toBe(true)
     })
 
@@ -256,13 +258,8 @@ describe('AdvancedUISettings line length', () => {
     window.localStorage.clear()
   })
 
-  test('is absent while the flag is off', async () => {
+  test('ticking it writes to the store', async () => {
     const wrapper = await renderSettings()
-    expect(wrapper.text()).not.toContain('Line length')
-  })
-
-  test('ticking it writes to the store when the flag is on', async () => {
-    const wrapper = await renderSettings({ hasDisableMaxLineLength: true })
     const store = useUiSettingsStore()
     expect(store.disableMaxLineLength).toBe(false)
     const checkbox = wrapper

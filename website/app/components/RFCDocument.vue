@@ -48,7 +48,6 @@ import { rfcCommonToGoogleScholar, useRfcEditorHead } from '~/utilities/head'
 import type { SeriesId } from '~/utilities/rfc'
 import type { BreadcrumbItem } from '~/components/BreadcrumbsTypes'
 import { useReadingModeError } from '~/utilities/reading-mode/use-reading-mode'
-import { useFeatureFlags } from '~/utilities/feature-flags'
 import { useUiSettingsStore } from '~/stores/ui-settings'
 import { useRevealTocLink } from '~/utilities/toc-link-back'
 
@@ -62,13 +61,8 @@ const route = useRoute()
 
 const uiSettings = useUiSettingsStore()
 
-const featureFlags = useFeatureFlags()
-
 const isMaxLineLengthDisabled = computed(
-  () =>
-    rfcBucketHtmlDocument.value?.documentHtmlType === 'xml2rfc' &&
-    featureFlags.value.hasDisableMaxLineLength === true &&
-    uiSettings.disableMaxLineLength
+  () => rfcBucketHtmlDocument.value?.documentHtmlType === 'xml2rfc' && uiSettings.disableMaxLineLength
 )
 
 const readingError = useReadingModeError()
