@@ -130,7 +130,7 @@ export const useMenuData = (mode: Mode) => {
           },
           {
             label: 'RFCs by Subject',
-            href: SUBJECTS_PATH
+            href: SUBJECTS_PATH satisfies ValidHrefs
           },
           {
             label: 'Download RFCs',

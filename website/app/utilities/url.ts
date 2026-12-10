@@ -55,6 +55,7 @@ export type ValidHrefs =
   | typeof RFC_INDEX_PATH
   | typeof BCP_INDEX_PATH
   | typeof STD_INDEX_PATH
+  | typeof SUBJECTS_PATH
   | typeof RSS_PATH
   | typeof ATOM_PATH
   | typeof IN_NOTES_BCP_REF_TXT
