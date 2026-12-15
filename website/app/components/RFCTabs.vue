@@ -452,7 +452,7 @@ const formats = computed(() =>
   })
 )
 
-const formattedTitle = computed(() => formatTitleAsVNode(`rfc${props.rfcBucketHtmlDocument.rfc.number}`, true))
+const formattedTitle = computed(() => formatTitleAsVNode(`rfc${props.rfcBucketHtmlDocument.rfc.number}`, false))
 
 const datatrackerRFCUrl = computed(() => useDatatrackerRFCUrlBuilder(props.rfcBucketHtmlDocument.rfc.number))
 const datatrackerIprSearchUrl = computed(() =>
