@@ -329,6 +329,7 @@ import { htmlEscapeToText } from '~/utilities/html'
 import { renderDocumentPojoToHtmlString, renderNodePojoToHtmlString } from '~/utilities/renderDocumentPojo'
 import { mergeAdjacentLinks } from '../utilities/tableOfContents'
 import { formatTitleAsVNode } from '~/utilities/rfc-title'
+import { INDEPENDENT_STREAM_NAME } from '~/utilities/rfc-stream-message'
 import { useUiSettingsStore } from '~/stores/ui-settings'
 
 type Props = {
@@ -429,7 +430,7 @@ const streamName = computed(() => {
     case 'IAB':
       return 'IAB Stream'
     case 'INDEPENDENT':
-      return 'Independent Stream'
+      return INDEPENDENT_STREAM_NAME
     case 'Editorial':
       return 'Editorial Stream'
     case 'Legacy':

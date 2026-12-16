@@ -50,6 +50,7 @@
       label="Stream"
       label-attribute="stream.name"
       :label-key="streamLabelKey"
+      :label-format="streamLabelFormat"
       :class-names="selectClasses" />
     <Select
       attribute="area.acronym"
@@ -100,6 +101,7 @@ import {
   type RefinementItem
 } from '~/components/searchv2'
 import { TAILWIND_SELECT_ARROW_PADDING_RIGHT } from '~/utilities/html'
+import { INDEPENDENT_STREAM_NAME, isIndependentStreamName } from '~/utilities/rfc-stream-message'
 
 // Shared filter controls, rendered both in the desktop sidebar and the mobile dialog.
 // Reset restores the SearchRoot's `defaultUiState`, read from context by ResetForm.
@@ -107,6 +109,9 @@ const emit = defineEmits<{ reset: [] }>()
 
 // `stream.name` is `stream.slug` with the original casing, eg `IETF` labels `ietf`.
 const streamLabelKey = (streamName: string) => streamName.toLowerCase()
+
+const streamLabelFormat = (streamName: string) =>
+  isIndependentStreamName(streamName) ? INDEPENDENT_STREAM_NAME : streamName
 
 // `area.full` is `<acronym> - <name>`, eg `art - Applications and Real-Time Area` labels `art`.
 const areaLabelKey = (areaFull: string) => areaFull.split(' - ')[0] ?? areaFull

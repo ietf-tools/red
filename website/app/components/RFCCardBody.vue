@@ -68,6 +68,7 @@ import { DateTime } from 'luxon'
 import { infoSeriesPathBuilder } from '../utilities/url'
 import { isAprilFoolsRfc, type RfcCommon } from '~/utilities/rfc'
 import { formatTitlePlaintext } from '~/utilities/rfc-converters-utils'
+import { INDEPENDENT_STREAM_NAME, isIndependentStreamName } from '~/utilities/rfc-stream-message'
 
 type Props = {
   rfc: RfcCommon
@@ -123,15 +124,8 @@ const list2 = computed(
     ].filter(Boolean) as string[]
 )
 
-const formatStreamName = (streamName: string) => {
-  switch (streamName.toLowerCase()) {
-    case 'ise':
-    case 'independent':
-    case 'independent submission':
-      return 'Independent Submission'
-  }
-  return `${streamName} publication`
-}
+const formatStreamName = (streamName: string) =>
+  isIndependentStreamName(streamName) ? INDEPENDENT_STREAM_NAME : `${streamName} publication`
 
 const isAprilFool = computed(() => isAprilFoolsRfc(props.rfc))
 </script>

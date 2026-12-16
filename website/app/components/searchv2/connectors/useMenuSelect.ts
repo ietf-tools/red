@@ -28,12 +28,14 @@ export type UseMenuSelectOptions = {
    * Area`. Required for `labelAttribute` to have any effect.
    */
   labelKey?: (labelValue: string) => string
+  /** Rewrites a resolved label for display, eg to rename a value the index labels differently. */
+  labelFormat?: (label: string) => string
 }
 
 /** Single-select facet. */
 export function useMenuSelect(options: UseMenuSelectOptions) {
   const context = useSearchContext()
-  const { attribute, limit = 20, labelAttribute, labelKey } = options
+  const { attribute, limit = 20, labelAttribute, labelKey, labelFormat } = options
 
   onScopeDispose(
     context.registerWidget({
@@ -59,12 +61,10 @@ export function useMenuSelect(options: UseMenuSelectOptions) {
   })
 
   const items = computed<MenuItem[]>(() => {
-    const list = Object.entries(facetCounts.value).map(([value, count]) => ({
-      value,
-      label: labels.value?.get(value) ?? value,
-      count,
-      isRefined: value === selected.value
-    }))
+    const list = Object.entries(facetCounts.value).map(([value, count]) => {
+      const label = labels.value?.get(value) ?? value
+      return { value, label: labelFormat ? labelFormat(label) : label, count, isRefined: value === selected.value }
+    })
     list.sort((a, b) => b.count - a.count || a.value.localeCompare(b.value))
     if (selected.value && !list.some((item) => item.value === selected.value)) {
       list.unshift({ value: selected.value, label: selected.value, count: 0, isRefined: true })

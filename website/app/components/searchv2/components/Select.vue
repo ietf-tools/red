@@ -30,6 +30,8 @@ type Props = {
   labelAttribute?: string
   /** See `useMenuSelect`: maps a `labelAttribute` value back to the `attribute` value it labels. */
   labelKey?: (labelValue: string) => string
+  /** See `useMenuSelect`: rewrites a resolved label for display. */
+  labelFormat?: (label: string) => string
 }
 
 const props = withDefaults(defineProps<Props>(), {
@@ -39,7 +41,8 @@ const props = withDefaults(defineProps<Props>(), {
   allLabel: 'All',
   showCounts: true,
   labelAttribute: undefined,
-  labelKey: undefined
+  labelKey: undefined,
+  labelFormat: undefined
 })
 
 const selectDomId = useId()
@@ -47,7 +50,8 @@ const { selected, items, refine } = useMenuSelect({
   attribute: props.attribute,
   limit: props.limit,
   labelAttribute: props.labelAttribute,
-  labelKey: props.labelKey
+  labelKey: props.labelKey,
+  labelFormat: props.labelFormat
 })
 
 const onChange = (event: Event) => {
